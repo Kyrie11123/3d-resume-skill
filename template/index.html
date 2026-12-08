@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23080A0D'/><rect x='4' y='4' width='24' height='24' fill='none' stroke='%23FF3B1D' stroke-width='2.5'/><circle cx='16' cy='16' r='4' fill='%23FF3B1D'/></svg>" />
+  <title>3D Spatial Interactive Resume</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <!-- Full-Bleed Pure-Code GLSL Optical WebGL Canvas -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- Live 3D-to-2D Vector Telemetry Leader Lines (connects real 3D vertices to spatial callouts!) -->
+  <svg id="spatial-svg" class="spatial-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none"></svg>
+
+  <!-- Bespoke Editorial Top Bar: Dynamic Monogram + Floating Frosted Capsule Nav + Tactile PDF CTA -->
+  <header id="top-hud" class="ed-header">
+    <button class="ed-brand" id="nav-brand">
+      <span class="brand-monogram" id="brand-monogram">R</span>
+      <span class="ed-word" id="brand-word">RESUME</span>
+      <span class="ed-divider"></span>
+      <span class="ed-degree-pill" id="brand-pill">3D 交互个人简历</span>
+    </button>
+
+    <nav class="ed-nav" id="section-nav">
+      <button class="ed-nav-btn active" data-ch="1"><em>01</em><span>个人概览</span></button>
+      <button class="ed-nav-btn" data-ch="2"><em>02</em><span>教育与经历</span></button>
+      <button class="ed-nav-btn" data-ch="3"><em>03</em><span>精选项目</span></button>
+      <button class="ed-nav-btn" data-ch="4"><em>04</em><span>核心能力</span></button>
+      <button class="ed-nav-btn" data-ch="5"><em>05</em><span>联系与 PDF</span></button>
+    </nav>
+
+    <button id="btn-download-pdf" class="ed-pdf-btn">
+      <span>↓ 导出标准 ATS PDF</span>
+    </button>
+  </header>
+
+  <!-- Right-Side Vertical Coordinate Rail -->
+  <aside id="scroll-rail" class="ed-rail">
+    <div class="rail-track"><div id="rail-indicator" class="rail-ind"></div></div>
+    <div id="rail-code" class="rail-code">01 / 05</div>
+  </aside>
+
+  <!-- ===== CHAPTER 1: 3D-Projected Orbital Credential Satellites + Live Crystal Mode Switcher ===== -->
+  <section id="layer-ch1" class="ed-layer">
+    <!-- 4 Real 3D-Tracked Orbital Telemetry Satellites (dynamically anchored to crystal halo via SVG leaders!) -->
+    <div id="ch1-satellites" class="spatial-stage"></div>
+
+    <!-- Bottom-Left Crisp Identity Signature (100% hydrated from RESUME_DATA) -->
+    <div class="ch1-bl">
+      <div class="ed-kicker" id="ch1-kicker">01 · 个人概览</div>
+      <h2 class="ch1-degree" id="ch1-degree"></h2>
+      <p class="ch1-sub" id="ch1-sub"></p>
+    </div>
+
+    <!-- Bottom-Right Live Interactive Crystal Physics Mode Switcher -->
+    <div class="ch1-mode-dock">
+      <div class="mode-caption">INTERACTIVE SHADER MODE · 点击实时切换物理形态</div>
+      <div class="mode-btns">
+        <button class="mode-btn active" data-mode="0">01 光学折射</button>
+        <button class="mode-btn" data-mode="1">02 蓝图透视</button>
+        <button class="mode-btn" data-mode="2">03 引力爆破</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHAPTER 2: 3D Career Elevation Mountain Ridge (ZERO flat 2D top grid!) ===== -->
+  <section id="layer-ch2" class="ed-layer hidden">
+    <div class="ch2-header-float">
+      <div class="ed-kicker" id="ch2-kicker">02 · 教育背景与核心经历</div>
+      <div class="ch2-sub-hint">点击任意 3D 节点聚焦业绩详情，或直接查验证书 / 专利 / 荣誉原件</div>
+    </div>
+
+    <!-- Live 3D-Projected Milestone Summit Flags floating directly above their 3D peaks -->
+    <div id="ch2-beacons" class="spatial-stage"></div>
+
+    <!-- Bottom Compact Archival Proof Vault Bar (dynamically populated from RESUME_DATA.certificates) -->
+    <div class="ch2-vault-bar" id="ch2-vault-bar">
+      <span class="vault-label">ARCHIVE VAULT · 原件核验</span>
+    </div>
+  </section>
+
+  <!-- ===== CHAPTER 3: 5-Work Curved Lusion Gallery + Live 3D X-Ray Architecture Breakdown ===== -->
+  <section id="layer-ch3" class="ed-layer hidden">
+    <!-- Floating 3D-Projected X-Ray Architecture Telemetry Nodes (toggled on/off over active curved screen!) -->
+    <div id="ch3-xray-stage" class="spatial-stage hidden"></div>
+
+    <div class="ch3-bottom">
+      <div class="ch3-meta-left">
+        <div class="ed-kicker" id="proj-kicker">03 精选项目 · 02 / 05</div>
+        <h3 class="ch3-title" id="proj-title">全自动电影级动态视觉引擎</h3>
+        <div class="ch3-metric" id="proj-metric">72.9% 藏赞比 · 效率 ×10 倍</div>
+      </div>
+      <div class="ch3-controls">
+        <div id="ch3-proj-tabs" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+        <button id="btn-toggle-xray" class="ed-link-btn">◈ X-RAY 3D 拆解</button>
+        <button id="btn-open-star" class="ed-link-btn solid">展开 STAR 复盘 ↗</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHAPTER 4: Interactive 3D Capability Constellation (ZERO static left menu!) ===== -->
+  <section id="layer-ch4" class="ed-layer hidden">
+    <div class="ch4-header-float">
+      <div class="ed-kicker">04 · 核心能力与项目实证 · 拖拽旋转 3D 拓扑 · 点选溯源实战业绩</div>
+    </div>
+
+    <!-- 6 Live 3D-Projected Orbiting Capability Nodes revolving around the geodesic optical core! -->
+    <div id="ch4-orbit-nodes" class="spatial-stage"></div>
+
+    <!-- Right-Side 3D-Linked Production Proof Satellite Panel (connected via real 3D GLSL vermilion laser!) -->
+    <aside id="ch4-proof-panel" class="ch4-proof-card">
+      <div class="ed-kicker" id="proof-kicker">PROVEN IN PRODUCTION · INDEX 01</div>
+      <div class="proof-big-kpi" id="proof-kpi">4,200W+ DAU</div>
+      <h3 class="ch4-proof-title" id="proof-title">前头部大厂多模态渲染中台</h3>
+      <div class="ed-hairline"></div>
+      <p class="ch4-proof-desc" id="proof-desc"></p>
+      <div class="proof-tags" id="proof-tags"></div>
+    </aside>
+  </section>
+
+  <!-- ===== CHAPTER 5: Student/HR Job-Intent Beacon × Holographic CNC-Titanium Card × ATS PDF ===== -->
+  <section id="layer-ch5" class="ed-layer hidden">
+    <!-- Left-Side Live Job-Target Telemetry Beacon (100% hydrated from RESUME_DATA) -->
+    <aside class="ch5-intent-card">
+      <div class="intent-live"><span class="signal-dot"></span><span id="ch5-intent-status">OPEN TO OFFERS</span></div>
+      <div class="intent-rule"></div>
+      <div class="intent-row"><em>意向岗位</em><strong id="ch5-intent-roles"></strong></div>
+      <div class="intent-row"><em>期望城市</em><strong id="ch5-intent-cities"></strong></div>
+      <div class="intent-row"><em>核心背书</em><strong id="ch5-intent-endorse"></strong></div>
+      <div class="intent-row"><em>简历状态</em><strong id="ch5-intent-batch"></strong></div>
+    </aside>
+
+    <div class="ch5-bottom">
+      <button id="btn-flip-card" class="ed-link-btn">↻ 物理翻转钛金名片</button>
+      <button id="btn-ch5-cert" class="ed-link-btn">✦ 查验证书与荣誉原件</button>
+      <button id="btn-copy-wechat" class="ed-link-btn">复制联系方式</button>
+      <button id="btn-contact-pdf" class="ed-link-btn solid">↓ 一键导出标准 ATS PDF</button>
+    </div>
+  </section>
+
+  <!-- ===== SWISS ALABASTER MONOGRAPH STAR DRAWER ===== -->
+  <aside id="star-drawer" class="swiss-drawer hidden">
+    <div class="sd-top">
+      <span class="sd-cat" id="drawer-cat"></span>
+      <button id="drawer-close" class="sd-close">CLOSE ×</button>
+    </div>
+    <h2 class="sd-title" id="drawer-title"></h2>
+    <div class="sd-metric" id="drawer-metric"></div>
+    <div class="sd-rule"></div>
+    <div class="sd-rows">
+      <div class="sd-row"><span>S / 项目背景</span><p id="star-s"></p></div>
+      <div class="sd-row"><span>T / 核心目标</span><p id="star-t"></p></div>
+      <div class="sd-row"><span>A / 关键行动</span><p id="star-a"></p></div>
+      <div class="sd-row highlight"><span>R / 量化结果</span><p id="star-r"></p></div>
+    </div>
+  </aside>
+
+  <!-- ===== ARCHIVAL COTTON-PAPER CERTIFICATE / PATENT / PAPER MODAL ===== -->
+  <div id="cert-modal" class="archival-modal hidden">
+    <div class="archival-frame">
+      <button id="cert-modal-close" class="sd-close modal-x">CLOSE ×</button>
+      <canvas id="cert-modal-canvas" width="1200" height="828"></canvas>
+      <div class="archival-col">
+        <div class="archival-lvl" id="cert-modal-level"></div>
+        <h3 id="cert-modal-title"></h3>
+        <div class="sd-rule"></div>
+        <p id="cert-modal-desc"></p>
+        <div class="archival-code" id="cert-modal-meta"></div>
+        <div class="archival-switcher" id="cert-modal-tabs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Toast -->
+  <div id="toast" class="ed-toast hidden">
+    <span class="signal-dot"></span>
+    <span id="toast-text">标准一页 ATS PDF 简历已导出</span>
+  </div>
+
+  <!-- Smooth Scroll Track (500vh) -->
+  <main id="scroll-container" class="scroll-container">
+    <section class="scroll-section"></section>
+    <section class="scroll-section"></section>
+    <section class="scroll-section"></section>
+    <section class="scroll-section"></section>
+    <section class="scroll-section"></section>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
