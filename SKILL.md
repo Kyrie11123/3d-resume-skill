@@ -8,7 +8,7 @@ description: 将任意用户的现有简历（PDF/Word/Markdown/纯文本）在 
 本 Skill 将用户的传统平面简历升级为 **100% 纯代码驱动的 3D 空间交互个人简历网页**（基于 Three.js + 5 套自定义 GLSL 着色器，零 Blender、零外部 3D 模型、零复杂环境配置），同时保留 HR 最需要的「一键导出标准一页 ATS PDF 留档」实用能力。
 
 ## 兼容 Agent 与环境要求
-- **通用 Agent**：Antigravity、Claude Code、Cursor、Codex、Trae、Windsurf 等任意支持文件读写与命令行的 AI Agent。
+- **通用 Agent**：Antigravity、Claude Code、豆包、Codex、WorkBuddy 等任意支持文件读写与命令行的 AI Agent。
 - **极简运行依赖**：仅需 **Node.js 18+**（无需 Blender、无需 Python、无需 GPU 训练）。
 
 ---

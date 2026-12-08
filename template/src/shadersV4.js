@@ -590,6 +590,7 @@ export function createMilestoneBeacons(milestones) {
     pillarGeo.translate(0, h * 0.5, 0);
     const pillarMat = new THREE.MeshBasicMaterial({ color: 0xdce4f0, transparent: true, opacity: 0.55 });
     const pillar = new THREE.Mesh(pillarGeo, pillarMat);
+    pillar.userData = { type: "milestone", index: idx };
     nodeGrp.add(pillar);
 
     // Glowing concentric base radar ring on the terrain
@@ -617,7 +618,7 @@ export function createMilestoneBeacons(milestones) {
 
     // Invisible generous hit-sphere so clicking any beacon is effortless
     const hit = new THREE.Mesh(
-      new THREE.SphereGeometry(0.45, 10, 10),
+      new THREE.SphereGeometry(0.60, 10, 10),
       new THREE.MeshBasicMaterial({ visible: false })
     );
     hit.position.y = h;

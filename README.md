@@ -1,7 +1,7 @@
 # 3D Spatial Optical Resume (`3d-resume-skill`)
 
 > **HR 问我要简历，我直接发过去一个网址。**  
-> 一套 **100% 纯代码（Three.js + 自定义 GLSL 着色器）、零 Blender 建模门槛** 的 3D 空间交互个人简历开源 Skill，兼容 **Antigravity / Claude Code / Cursor / Codex / Trae / Windsurf** 等任意主流 AI Agent。
+> 一套 **100% 纯代码（Three.js + 自定义 GLSL 着色器）、零 Blender 建模门槛** 的 3D 空间交互个人简历开源 Skill，兼容 **Antigravity / Claude Code / 豆包 / Codex / WorkBuddy** 等任意主流 AI Agent。
 
 ![3D Spatial Optical Resume Hero](docs/preview_hero.jpg)
 

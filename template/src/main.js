@@ -282,7 +282,7 @@ async function initWorld() {
 
   refs.beacons = createMilestoneBeacons(RESUME_DATA.milestones);
   scene.add(refs.beacons.group);
-  refs.beacons.items.forEach((b) => refs.clickables.push(b.hit, b.gem));
+  refs.beacons.items.forEach((b) => refs.clickables.push(b.hit, b.gem, b.pillar));
 
   refs.mirrorFloor = createObsidianMirrorPlane();
   scene.add(refs.mirrorFloor.mesh);
@@ -481,19 +481,31 @@ document.getElementById("btn-copy-wechat").addEventListener("click", () => {
 });
 
 const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2();
+const CHAPTER_HIT_TYPES = { 1: "crystal", 2: "milestone", 3: "project", 4: "skill", 5: "card" };
+function isSceneVisible(obj) {
+  let cur = obj;
+  while (cur) { if (!cur.visible) return false; cur = cur.parent; }
+  return true;
+}
+function raycastActiveChapter(clientX, clientY) {
+  pointer.x = (clientX / window.innerWidth) * 2 - 1;
+  pointer.y = -(clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const activeCh = clamp(Math.round(state.chapterFloat), 1, 5);
+  const targets = refs.clickables.filter((o) => o.userData?.type === CHAPTER_HIT_TYPES[activeCh] && isSceneVisible(o));
+  return raycaster.intersectObjects(targets, false);
+}
 window.addEventListener("mousedown", (e) => { if (e.target === canvas) { state.isDragging3D = true; state.lastDragX = e.clientX; } });
 window.addEventListener("mouseup", () => { state.isDragging3D = false; });
 window.addEventListener("mousemove", (e) => {
   state.mouseX = (e.clientX / window.innerWidth) * 2 - 1;
   state.mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
   if (state.isDragging3D) { state.constellationSpin += (e.clientX - state.lastDragX) * 0.008; state.lastDragX = e.clientX; }
+  else if (e.target === canvas) { canvas.style.cursor = raycastActiveChapter(e.clientX, e.clientY).length ? "pointer" : "grab"; }
 });
 window.addEventListener("click", (e) => {
   if (e.target !== canvas) return;
-  pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
-  pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
-  raycaster.setFromCamera(pointer, camera);
-  const hits = raycaster.intersectObjects(refs.clickables, false);
+  const hits = raycastActiveChapter(e.clientX, e.clientY);
   if (!hits.length) return;
   const ud = hits[0].object.userData;
   if (ud.type === "crystal") setCrystalMode((state.crystalMode + 1) % 3);
@@ -551,9 +563,18 @@ function updateScenePose(ch, t) {
     refs.crystal.mat.visible = !isBp;
   }
 
-  refs.heroType.mesh.visible = heroVis > 0.08;
-  refs.heroType.mat.color.setScalar(heroVis);
-  refs.heroType.mesh.position.x = -state.mouseX * 0.26;
+  const typeAlpha = Math.max(heroVis, w2 * 0.14);
+  refs.heroType.mesh.visible = typeAlpha > 0.03;
+  if (refs.heroType.mesh.visible) {
+    const ch2Mix = smoothstep(1.25, 1.88, ch) * (1.0 - smoothstep(2.35, 2.85, ch));
+    refs.heroType.mat.color.setScalar(typeAlpha);
+    refs.heroType.mesh.position.set(
+      -state.mouseX * lerp(0.26, 0.44, ch2Mix),
+      lerp(0.14, -0.68, ch2Mix),
+      lerp(-2.15, -5.35, ch2Mix)
+    );
+    refs.heroType.mesh.scale.setScalar(lerp(1.0, 1.28, ch2Mix));
+  }
 
   const activeMs = RESUME_DATA.milestones[state.activeMilestone];
   refs.contourWave.mesh.visible = w2 > 0.02;
